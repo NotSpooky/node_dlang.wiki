@@ -1,5 +1,5 @@
 ## From Javascript to D
-Do note that using [N-API](https://nodejs.org/api/n-api.html#n_api_n_api)'s `napi_value` allows lazy¹ conversion from most Javascript types (function types are one exception). This library includes N-API and some simple tools to simplify working with `napi_value`s, however, it's recommended to only use them when low-level management is needed. in general it's a better idea to use the following implemented conversions:
+Do note that using [N-API](https://nodejs.org/api/n-api.html#n_api_n_api)'s `napi_value` allows lazy/by reference conversion from most Javascript types (function types are one exception). This library includes N-API and some simple tools to simplify working with `napi_value`s, however, it's recommended to only use them when low-level management is needed. in general it's a better idea to use the following implemented conversions:
 
 ### Eager/by value
 The values are converted for all the members (in structures/collections) and modifications from the D side of the converted values produce no effects on the JS side. Similar to copy by value.
