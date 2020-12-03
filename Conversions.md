@@ -29,16 +29,42 @@ Multiple possible types -> Algebraic (actually uses a different internal object,
 
 Here everything except JSVar/JSObj is sent by value, when the D side must be modified use either functions, delegate*, return values or store mutable from JS values as JSVar/JSObj. 
 
+Type [] -> Array
+
+Associative array, struct, JSObj, JSVar -> Object
+
 bool -> Boolean
 
 byte, ubyte, short, ushort, int, uint, float, double -> Number
 
-Associative array, struct, JSObj, JSVar -> Object
-
-std.typecons.Nullable when null -> Null
+function, delegate * -> Function, note that delegates must be sent as pointers because it's important to keep them alive from D.
 
 string, wstring -> String
 
-function, delegate * -> Function, note that delegates must be sent as pointers because it's important to keep them alive from D.
+std.typecons.Nullable when null -> Null
 
 std.variant.Algebraic and std.typecons.Nullable export to their contained data respective type.
+
+TypedArray!byte -> Int8Array
+
+TypedArray!ubyte -> Uint8Array
+
+TypedArray!short -> Int16Array
+
+TypedArray!ushort -> Uint16Array
+
+TypedArray!int -> Int32Array
+
+TypedArray!uint -> Uint32Array
+
+TypedArray!long -> BigInt64Array
+
+TypedArray!ulong -> BigUint64Array
+
+TypedArray!float -> Float32Array
+
+TypedArray!double -> Float64Array
+
+TypedArray is an array wrapper provided by this library. Created like: `TypedArray!float([1f, 2f 3.4f])`, note that normal arrays are converted to JS Arrays, but the operation creates a JS object for each element.
+
+No conversion provided to Uint8ClampedArray
