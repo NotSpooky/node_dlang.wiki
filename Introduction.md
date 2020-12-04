@@ -1,8 +1,5 @@
 # Node dlang
 
-|Contents|
-|--|
-|[Conversions](https://github.com/NotSpooky/node_dlang/wiki/Conversions)|
 
 Node dlang is a library over [N-API](https://nodejs.org/api/n-api.html#n_api_n_api "N-API") which allows creating NodeJS native modules using only D. These modules can be directly executed by NodeJS or `require`d from Javascript code like any other module.
 
