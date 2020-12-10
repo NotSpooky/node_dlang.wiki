@@ -37,7 +37,7 @@ Associative array, struct, JSObj, JSVar -> Object
 
 bool -> Boolean
 
-byte, ubyte, short, ushort, int, uint, long (might be lossy), float, double -> Number
+byte, ubyte, short, ushort, int, uint, long (lossy), float, double -> Number
 
 ulong -> BigInt
 
