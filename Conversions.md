@@ -6,7 +6,9 @@ The values are converted for all the members (in structures/collections) and mod
 
 Boolean -> bool
 
-Number -> byte, ubyte, short, ushort, int, uint, float, double
+Number -> byte, ubyte, short, ushort, int, uint, long, float, double
+
+BigInt -> ulong
 
 Object -> Associative arrays, plain structs
 Undefined/Null -> Can be represented with `std.typecons.Nullable`, conversion of a null value back to JS yields null instead of undefined.
@@ -35,7 +37,9 @@ Associative array, struct, JSObj, JSVar -> Object
 
 bool -> Boolean
 
-byte, ubyte, short, ushort, int, uint, float, double -> Number
+byte, ubyte, short, ushort, int, uint, long (might be lossy), float, double -> Number
+
+ulong -> BigInt
 
 function, delegate * -> Function, note that delegates must be sent as pointers because it's important to keep them alive from D.
 
@@ -66,5 +70,6 @@ TypedArray!float -> Float32Array
 TypedArray!double -> Float64Array
 
 TypedArray is an array wrapper provided by this library. Created like: `TypedArray!float([1f, 2f 3.4f])`, note that normal arrays are converted to JS Arrays, but the operation creates a JS object for each element.
+Note: Using D-allocated TypedArrays seems to give problems when used in certain functions such as WebGL's texImage2D.
 
 No conversion provided to Uint8ClampedArray
